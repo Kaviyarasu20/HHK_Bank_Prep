@@ -63,7 +63,9 @@ export function CustomSelect({
       group: option.parentElement?.tagName === "OPTGROUP"
         ? option.parentElement.label
         : "",
-      disabled: option.disabled,
+      disabled: option.disabled || (
+        option.parentElement?.tagName === "OPTGROUP" && option.parentElement.disabled
+      ),
     }));
 
     setOptions((current) => optionsAreEqual(current, nextOptions) ? current : nextOptions);
@@ -154,9 +156,12 @@ export function CustomSelect({
       focusOption(nextIndex);
     } else if (event.key === "Home" || event.key === "End") {
       event.preventDefault();
-      nextIndex = event.key === "Home"
-        ? options.findIndex((option) => !option.disabled)
-        : options.findLastIndex((option) => !option.disabled);
+      nextIndex = event.key === "Home" ? 0 : options.length - 1;
+      if (event.key === "Home") {
+        while (options[nextIndex]?.disabled && nextIndex < options.length - 1) nextIndex += 1;
+      } else {
+        while (options[nextIndex]?.disabled && nextIndex > 0) nextIndex -= 1;
+      }
       focusOption(nextIndex);
     }
   }
@@ -179,6 +184,7 @@ export function CustomSelect({
         ref={nativeSelectRef}
         className="styled-select-native"
         aria-hidden="true"
+        hidden
         tabIndex={-1}
         value={isControlled ? String(value ?? "") : uncontrolledValue}
         defaultValue={!isControlled && uncontrolledValue === undefined ? defaultValue : undefined}

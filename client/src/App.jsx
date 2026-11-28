@@ -1,4 +1,5 @@
 import { CustomSelect } from "./components/common/CustomSelect.jsx";
+import { CollapsibleSidebar } from "./components/common/CollapsibleSidebar.jsx";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { ExamOptGroups } from "./utils/examCategories";
 import { subscribeCompanionTabLock } from "./utils/examLock";
@@ -28,8 +29,7 @@ import {
   ShieldCheck,
   Target,
   Trophy,
-  UserCheck,
-  X
+  UserCheck
 } from "lucide-react";
 
 // ============================================================================
@@ -98,6 +98,7 @@ function AppShell() {
   const [loading, setLoading] = useState(true);           // Initial session verification loader
   const [active, setActive] = useState("Overview");       // Currently active navigation tab
   const [menuOpen, setMenuOpen] = useState(false);        // Mobile responsive sidebar toggle
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mockMenuOpen, setMockMenuOpen] = useState(true);
   const [examWiseMenuOpen, setExamWiseMenuOpen] = useState(true);
   const [topicwiseMenuOpen, setTopicwiseMenuOpen] = useState(true);
@@ -297,20 +298,19 @@ function AppShell() {
       {/* -------------------------------------------------------------------- */}
       {/* SIDEBAR NAVIGATION                                                    */}
       {/* -------------------------------------------------------------------- */}
-      <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}`}>
-        {/* App Logo & Brand Header */}
-        <div className="brand">
-          <img className="brand-logo" src="/logo.png" alt="HHK logo" />
-          <span className="brand-name">HHK</span>
-          <button
-            className="mobile-close icon-btn"
-            onClick={() => setMenuOpen(false)}
-            aria-label="Close navigation"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
+      <CollapsibleSidebar
+        ariaLabel={user.role === "admin" ? "Admin sidebar" : "Student sidebar"}
+        brand={
+          <>
+            <img className="brand-logo" src="/logo.png" alt="HHK logo" />
+            <span className="brand-name">HHK</span>
+          </>
+        }
+        collapsed={sidebarCollapsed}
+        mobileOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        onToggleCollapse={() => setSidebarCollapsed((value) => !value)}
+      >
         {/* Current Role Category Indicator */}
         <div className="workspace-label">
           {user.role === "admin" ? "ADMINISTRATION" : "STUDENT WORKSPACE"}
@@ -338,7 +338,16 @@ function AppShell() {
                     type="button"
                     className={`nav-link nav-accordion-trigger ${isMockActive ? "active-parent" : ""}`}
                     aria-expanded={mockMenuOpen}
-                    onClick={() => setMockMenuOpen((v) => !v)}
+                    aria-label="Mock Test"
+                    title="Mock Test"
+                    onClick={() => {
+                      if (sidebarCollapsed) {
+                        setSidebarCollapsed(false);
+                        setMockMenuOpen(true);
+                      } else {
+                        setMockMenuOpen((v) => !v);
+                      }
+                    }}
                   >
                     <Target size={18} />
                     <span>Mock Test</span>
@@ -438,6 +447,8 @@ function AppShell() {
               <button
                 key={label}
                 className={`nav-link ${active === label ? "active" : ""}`}
+                aria-label={label}
+                title={label}
                 onClick={() => {
                   setActive(label);
                   setMenuOpen(false);
@@ -452,7 +463,7 @@ function AppShell() {
 
         {/* Student-Exclusive Sidebar Widgets (Target Exam Selector & Daily Streak) */}
         {user.role === "student" && (
-          <>
+          <div className="sidebar-student-widgets">
             <div className="side-separator" />
             <div className="workspace-label">YOUR PREPARATION</div>
             <TargetExamSelector onToast={flash} />
@@ -464,12 +475,12 @@ function AppShell() {
                 setMenuOpen(false);
               }}
             />
-          </>
+          </div>
         )}
 
         {/* Bottom User Profile Card & Sign-Out Button */}
         <div className="sidebar-bottom">
-          <button className="profile-row" onClick={signOut}>
+          <button className="profile-row" onClick={signOut} title="Sign out">
             <div className="avatar">
               {(user.fullName || user.email || "U")
                 .split(/\s+/)
@@ -489,21 +500,12 @@ function AppShell() {
             <LogOut size={16} />
           </button>
         </div>
-      </aside>
-
-      {/* Mobile Backdrop Overlay */}
-      {menuOpen && (
-        <button
-          className="scrim"
-          aria-label="Close navigation"
-          onClick={() => setMenuOpen(false)}
-        />
-      )}
+      </CollapsibleSidebar>
 
       {/* -------------------------------------------------------------------- */}
       {/* MAIN CONTENT AREA & TOPBAR                                            */}
       {/* -------------------------------------------------------------------- */}
-      <main className="main-area">
+      <main className={`main-area${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
         {/* Top Header Bar: Mobile Hamburger, Breadcrumb, Top Actions */}
         <header className="topbar">
           <div className="breadcrumb">

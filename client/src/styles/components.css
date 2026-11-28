@@ -1636,11 +1636,11 @@ input:focus-visible {
 
 .config-selectors .styled-select-trigger,
 .question-config .styled-select-trigger {
-  height: 36px;
+  min-height: 40px;
   width: 100%;
-  padding: 0 9px;
-  border: 1px solid #e8e8ef;
-  border-radius: 6px;
+  padding: 8px 12px;
+  border: 1px solid #d9dbe8;
+  border-radius: 9px;
   background: #fff;
   font-size: 14px
 }
@@ -1728,6 +1728,33 @@ input:focus-visible {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 11px 9px
+}
+
+.question-config .styled-select {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.question-config input:not([type="checkbox"]):not([type="radio"]) {
+  height: 40px;
+  padding: 8px 11px;
+  border: 1px solid #d9dbe8;
+  border-radius: 9px;
+  background: #fff;
+  color: #34364b;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.question-config input:not([type="checkbox"]):not([type="radio"]):focus-visible {
+  border-color: #8d84e6;
+  box-shadow: 0 0 0 3px #6557dc1f;
+}
+
+.question-config input:not([type="checkbox"]):not([type="radio"])::placeholder {
+  color: #999bad;
 }
 
 .question-config .form-field {

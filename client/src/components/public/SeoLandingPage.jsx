@@ -56,7 +56,7 @@ export function SeoLandingPage({ pageKey, onNavigate, onOpenAuth }) {
   }
 
   return (
-    <article className="public-section" style={{ display: 'grid', gap: 24 }}>
+    <article className="public-section seo-landing-page" style={{ display: 'grid', gap: 24 }}>
       {/* Semantic Breadcrumb */}
       <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#555873' }}>
         <a

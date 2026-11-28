@@ -587,6 +587,15 @@
 
 .seo-kpi-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.seo-landing-page {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
 }
 
 .seo-kpi-grid .payment-kpi-card {
@@ -595,8 +604,9 @@
 
 .seo-kpi-grid .payment-kpi-card strong {
   display: block;
-  font-size: clamp(16px, 1.5vw, 20px);
+  font-size: clamp(14px, 1.3vw, 17px);
   line-height: 1.35;
+  white-space: nowrap;
 }
 
 .payment-table-wrap {
