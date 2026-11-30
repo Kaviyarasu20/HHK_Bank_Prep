@@ -56,7 +56,7 @@ export function SeoLandingPage({ pageKey, onNavigate, onOpenAuth }) {
   }
 
   return (
-    <article className="public-section" style={{ display: 'grid', gap: 24 }}>
+    <article className="public-section seo-landing-page" style={{ display: 'grid', gap: 24 }}>
       {/* Semantic Breadcrumb */}
       <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#555873' }}>
         <a
@@ -93,7 +93,7 @@ export function SeoLandingPage({ pageKey, onNavigate, onOpenAuth }) {
       </section>
 
       {/* Key Facts KPI Strip */}
-      <section aria-label="Key exam highlights" className="payment-kpi-grid">
+      <section aria-label="Key exam highlights" className="payment-kpi-grid seo-kpi-grid">
         {data.kpis.map((kpi) => (
           <div key={kpi.label} className="payment-kpi-card">
             <span>{kpi.label}</span>
